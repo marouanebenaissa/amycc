@@ -6,7 +6,7 @@ import { getDictionary } from '@/lib/i18n/dictionaries'
 export interface InstitutionalSection {
   title: string
   description: string
-  items: { title: string; description: string }[]
+  items: readonly { title: string; description: string }[]
 }
 
 interface InstitutionalPageProps {
@@ -14,7 +14,7 @@ interface InstitutionalPageProps {
   eyebrow: string
   title: string
   description: string
-  sections: InstitutionalSection[]
+  sections: readonly InstitutionalSection[]
   ctaTitle: string
   ctaDescription: string
   ctaLabel: string
