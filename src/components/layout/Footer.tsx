@@ -75,6 +75,12 @@ export function Footer({ locale, dict, contactEmail: initialEmail, initialSocial
     }
   }
 
+  // Institutional information for members, donors and partners
+  const institutionalLinks = [
+    { label: isAr ? 'الحكامة والمسؤولية' : isFr ? 'Gouvernance' : 'Governance', path: 'governance' },
+    { label: isAr ? 'الشفافية والمساءلة' : isFr ? 'Transparence' : 'Transparency', path: 'transparency' },
+  ]
+
   // 1. Column "عن الجمعية" (About AMYCC)
   const aboutLinks = [
     { label: isAr ? 'من نحن' : isFr ? 'À propos de nous' : 'About Us', path: 'about' },
@@ -122,6 +128,19 @@ export function Footer({ locale, dict, contactEmail: initialEmail, initialSocial
                 ? "L'AMYCC rassemble les jeunes autour de la créativité artistique, de la musique, du théâtre, du patrimoine et de l'autonomisation citoyenne."
                 : 'AMYCC brings young people together through arts, music, theatre, Moroccan heritage preservation, and youth empowerment.'}
             </p>
+
+            <div className="pt-3">
+              <span className="mb-2 block text-3xs font-bold uppercase tracking-wider text-[#8a857b]">
+                {isAr ? 'الحكامة والشفافية' : isFr ? 'Gouvernance & transparence' : 'Governance & transparency'}
+              </span>
+              <div className="flex flex-col items-start gap-2 text-xs">
+                {institutionalLinks.map((item) => (
+                  <Link key={item.path} href={`/${locale}/${item.path}`} className="text-[#cfcac2] transition-colors hover:text-[#ffd22f]">
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
             {/* Quick Contact & Location */}
             <div className="pt-1 space-y-1.5 text-xs">
